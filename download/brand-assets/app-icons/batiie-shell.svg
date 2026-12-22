@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="48 2 80 80" fill="none">
+  <!-- batiie shell glyph — simplified mark for small icon sizes (16–48 px) -->
+  <defs>
+    <linearGradient id="shell" x1="64" y1="66" x2="112" y2="20" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0443EE"/><stop offset="0.52" stop-color="#0F97FB"/><stop offset="1" stop-color="#2BE9FD"/>
+    </linearGradient>
+    <linearGradient id="sp1" x1="91" y1="62.3" x2="88.6" y2="27.6" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1B9DFD"/><stop offset="1" stop-color="#38D5D8"/>
+    </linearGradient>
+    <linearGradient id="sp2" x1="88.6" y1="27.6" x2="103.3" y2="55.2" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38D5D8"/><stop offset="0.55" stop-color="#8BEE62"/><stop offset="1" stop-color="#A6F73B"/>
+    </linearGradient>
+  </defs>
+  <circle cx="87.8" cy="42.3" r="33.7" stroke="url(#shell)" stroke-width="12.4"/>
+  <path d="M91 62.3 A17.4 17.4 0 1 1 88.6 27.6" stroke="url(#sp1)" stroke-width="10.4" stroke-linecap="round"/>
+  <path d="M88.6 27.6 A17.4 17.4 0 0 1 103.3 55.2" stroke="url(#sp2)" stroke-width="10.4" stroke-linecap="round"/>
+</svg>

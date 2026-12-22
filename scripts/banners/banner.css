@@ -1,0 +1,42 @@
+/* batiie — shared banner styles (rendered headlessly at exact sizes) */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: #05070e; }
+body {
+  width: 100vw; height: 100vh; overflow: hidden; position: relative;
+  font-family: "Inter", "Noto Sans Arabic", sans-serif;
+  color: #eef2fa;
+  -webkit-font-smoothing: antialiased;
+}
+.stage { position: absolute; inset: 0; overflow: hidden; }
+.glow1 {
+  position: absolute; width: 920px; height: 920px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(46, 107, 255, 0.30), transparent 70%);
+  top: -340px; left: 14%;
+}
+.glow2 {
+  position: absolute; width: 760px; height: 760px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(79, 216, 232, 0.15), transparent 70%);
+  bottom: -330px; right: 2%;
+}
+.arcs { position: absolute; top: -190px; right: -150px; opacity: 0.55; }
+.arcs-l { top: auto; bottom: -220px; right: auto; left: -170px; }
+.wordmark {
+  font-family: "Space Grotesk", "Noto Sans Arabic", sans-serif;
+  font-weight: 700; letter-spacing: -0.02em; color: #ffffff; direction: ltr;
+}
+.headline { font-family: "Space Grotesk", "Noto Sans Arabic", sans-serif; font-weight: 700; color: #e9eef9; }
+.grad {
+  background: linear-gradient(92deg, #6d97ff 0%, #4fd8e8 60%, #b7f444 130%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.sub { color: #97a2b8; line-height: 1.5; }
+.chip {
+  display: inline-flex; align-items: center; gap: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.05);
+  border-radius: 999px; padding: 10px 22px; font-weight: 600; color: #c9d3e8;
+}
+.dot {
+  width: 10px; height: 10px; border-radius: 50%; background: #b7f444;
+  box-shadow: 0 0 14px rgba(183, 244, 68, 0.8); flex-shrink: 0;
+}
+.snail-img { filter: drop-shadow(0 26px 70px rgba(46, 107, 255, 0.45)); }

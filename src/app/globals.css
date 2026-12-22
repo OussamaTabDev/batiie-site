@@ -1,0 +1,416 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  /* Inter covers Latin; Noto Sans Arabic covers the Arabic script —
+     the fallback order makes mixed lines (batiie + العربية) render well. */
+  --font-sans: var(--font-inter), var(--font-arabic-n), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: var(--font-grotesk), var(--font-arabic-n), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-arabic-n);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* batiie brand tokens */
+  --color-ink: #05070e;
+  --color-surface: #0a101c;
+  --color-surface-2: #101a2e;
+  --color-borange: #fe7600;
+  --color-borange-strong: #ff8f2d;
+  --color-bamber: #ffb35e;
+  --color-blime: #b7f444;
+}
+
+:root,
+.dark {
+  --radius: 0.75rem;
+  --background: #05070e;
+  --foreground: #eef2fa;
+  --card: #0a101c;
+  --card-foreground: #eef2fa;
+  --popover: #0b1220;
+  --popover-foreground: #eef2fa;
+  --primary: #fe7600;
+  --primary-foreground: #ffffff;
+  --secondary: #121a2c;
+  --secondary-foreground: #eef2fa;
+  --muted: #121a2c;
+  --muted-foreground: #97a2b8;
+  --accent: #131d33;
+  --accent-foreground: #eef2fa;
+  --destructive: #ff5470;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.1);
+  --ring: rgba(255, 179, 94, 0.5);
+  --chart-1: #fe7600;
+  --chart-2: #ffb35e;
+  --chart-3: #b7f444;
+  --chart-4: #8fa3ff;
+  --chart-5: #97a2b8;
+  --sidebar: #0a101c;
+  --sidebar-foreground: #eef2fa;
+  --sidebar-primary: #fe7600;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #131d33;
+  --sidebar-accent-foreground: #eef2fa;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-ring: rgba(255, 179, 94, 0.5);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: rgba(254, 118, 0, 0.45);
+    color: #ffffff;
+  }
+}
+
+/* ---------- Arabic / RTL typography ---------- */
+
+/* In Arabic, render with the Arabic font first (Latin glyphs it contains
+   still look right), and give headings room for ascenders/descenders. */
+html[lang="ar"] body {
+  font-family: var(--font-arabic-n), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+html[lang="ar"] .font-display {
+  font-family: var(--font-arabic-n), var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+}
+html[lang="ar"] :is(h1, h2, h3) {
+  line-height: 1.35;
+}
+
+/* Arabic script is connected — letter-spacing must never be applied to it. */
+html[lang="ar"] * {
+  letter-spacing: 0 !important;
+}
+
+/* The snail always “walks” in the reading direction. */
+[dir="rtl"] .snail-mark {
+  transform: scaleX(-1);
+}
+
+/* ---------- Logo intro moment (plays once per session) ---------- */
+
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #05070e;
+  pointer-events: none;
+}
+/* Set pre-paint by the inline script for repeat visitors in this session. */
+.intro-overlay.intro-skip {
+  display: none !important;
+}
+.intro-halo {
+  position: absolute;
+  width: 560px;
+  height: 560px;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgba(254, 118, 0, 0.3), transparent 72%);
+}
+.intro-snail {
+  position: relative;
+  /* dash distance flips with the reading direction */
+  --intro-dash: 26px;
+}
+[dir="rtl"] .intro-snail {
+  --intro-dash: -26px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro-overlay {
+    animation: intro-out 0.55s cubic-bezier(0.4, 0, 0.2, 1) 1.55s forwards;
+  }
+  .intro-halo {
+    animation: glow-pulse 2.2s ease-in-out infinite;
+  }
+  .intro-snail {
+    animation:
+      intro-in 0.6s ease 0.05s both,
+      intro-dash 0.8s cubic-bezier(0.65, 0, 0.3, 1) 0.72s forwards;
+  }
+  /* flame stretches out of the dome, then the body arrives */
+  .intro-snail .snail-flame {
+    transform-box: fill-box;
+    transform-origin: right center;
+    animation: intro-flame 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) 0.1s both;
+  }
+  .intro-snail .snail-body {
+    animation: intro-fade 0.4s ease 0.3s both;
+  }
+  /* streaks flash as the snail dashes */
+  .intro-snail .snail-streak {
+    animation: intro-streaks 0.55s ease 0.85s both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-overlay {
+    display: none;
+  }
+}
+
+@keyframes intro-in {
+  from {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes intro-flame {
+  from {
+    opacity: 0;
+    transform: scaleX(0.45);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* the signature gag: still … pause … dash … settle */
+@keyframes intro-dash {
+  0% {
+    transform: translateX(0);
+  }
+  16% {
+    transform: translateX(-3px);
+  }
+  60% {
+    transform: translateX(calc(var(--intro-dash) + 4px));
+  }
+  100% {
+    transform: translateX(var(--intro-dash));
+  }
+}
+@keyframes intro-streaks {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  40% {
+    opacity: 0.95;
+    transform: translateX(-5px);
+  }
+  75% {
+    opacity: 0.35;
+    transform: translateX(3px);
+  }
+}
+@keyframes intro-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* ---------- Scrollbar (app mockup) ---------- */
+.slim-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.slim-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+.slim-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------- Decorative motion (motion-safe only) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Signature gag: still … pause … dash … settle (whole mark dashes) */
+  .anim-snail-dash {
+    animation: snail-dash 5.2s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+  }
+  .anim-snail-dash .snail-streak {
+    animation: snail-streak 5.2s ease-in-out infinite;
+  }
+
+  .anim-spin-slower {
+    animation: spin 80s linear infinite;
+  }
+  .anim-spin-slowest {
+    animation: spin 130s linear infinite;
+  }
+  .anim-glow {
+    animation: glow-pulse 7s ease-in-out infinite;
+  }
+  .anim-eq > * {
+    transform-origin: bottom;
+    animation: eq 1.15s ease-in-out infinite;
+  }
+  .panel-in {
+    animation: panel-in 0.38s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  /* Moving elements only exist when motion is welcome */
+  .lane-dot {
+    display: block;
+    animation: lane-dot var(--dur, 2s) linear infinite;
+    animation-delay: var(--del, 0s);
+  }
+  .trail {
+    animation: trail-flow var(--dur, 10s) linear infinite;
+    animation-delay: var(--del, 0s);
+  }
+}
+
+@keyframes snail-dash {
+  0%,
+  54% {
+    transform: translateX(0);
+  }
+  60% {
+    transform: translateX(-2px);
+  }
+  70%,
+  78% {
+    transform: translateX(9px);
+  }
+  92%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes snail-streak {
+  0%,
+  55%,
+  88%,
+  100% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  63%,
+  80% {
+    opacity: 0.9;
+    transform: translateX(-4px);
+  }
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes eq {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes lane-dot {
+  /* inset-inline-start keeps the moving dot glued to the end of the
+     progress fill in both LTR and RTL. */
+  0% {
+    inset-inline-start: 0%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    inset-inline-start: calc(100% - 8px);
+    opacity: 0;
+  }
+}
+
+@keyframes trail-flow {
+  from {
+    transform: translateX(-240px);
+  }
+  to {
+    transform: translateX(calc(100vw + 260px));
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* batiie theme build */

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -3 182 88" fill="none">
+  <defs>
+    <linearGradient id="shell" x1="64" y1="66" x2="112" y2="20" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0443EE"/>
+      <stop offset="0.52" stop-color="#0F97FB"/>
+      <stop offset="1" stop-color="#2BE9FD"/>
+    </linearGradient>
+    <linearGradient id="sp1" x1="91" y1="62.3" x2="88.6" y2="27.6" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1B9DFD"/>
+      <stop offset="1" stop-color="#38D5D8"/>
+    </linearGradient>
+    <linearGradient id="sp2" x1="88.6" y1="27.6" x2="103.3" y2="55.2" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38D5D8"/>
+      <stop offset="0.55" stop-color="#8BEE62"/>
+      <stop offset="1" stop-color="#A6F73B"/>
+    </linearGradient>
+    <linearGradient id="body" x1="158" y1="32" x2="30" y2="74" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#35DEFD"/>
+      <stop offset="0.42" stop-color="#218DFB"/>
+      <stop offset="0.78" stop-color="#0B55F2"/>
+      <stop offset="1" stop-color="#0640E8"/>
+    </linearGradient>
+    <linearGradient id="line" x1="1" y1="41" x2="44.3" y2="41" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0A63D8" stop-opacity="0.3"/>
+      <stop offset="0.5" stop-color="#0FA4F0" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#16DCFD"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-width="6.3">
+    <line x1="13.2" y1="27.6" x2="44.3" y2="27.6" stroke="url(#line)" opacity="0.92"/>
+    <line x1="1" y1="41" x2="38.2" y2="41" stroke="url(#line)"/>
+    <line x1="13.3" y1="54.7" x2="41.5" y2="54.7" stroke="url(#line)" opacity="0.92"/>
+  </g>
+  <circle cx="87.8" cy="42.3" r="33.7" stroke="url(#shell)" stroke-width="12.4" fill="none"/>
+  <path d="M91 62.3 A17.4 17.4 0 1 1 88.6 27.6" stroke="url(#sp1)" stroke-width="10.4" stroke-linecap="round"/>
+  <path d="M88.6 27.6 A17.4 17.4 0 0 1 103.3 55.2" stroke="url(#sp2)" stroke-width="10.4" stroke-linecap="round"/>
+  <path d="M149.2 7.2 L143.6 32.5" stroke="#14C6FD" stroke-width="4.6" stroke-linecap="round"/>
+  <path d="M167.6 12.6 L157.4 33" stroke="#14C6FD" stroke-width="4.6" stroke-linecap="round"/>
+  <circle cx="149.8" cy="5.6" r="5.5" fill="#2FE4FC"/>
+  <circle cx="168.8" cy="11.4" r="5.5" fill="#2FE4FC"/>
+  <path fill="#05070e" stroke="#05070e" stroke-width="3.4" d="M21.3 78.3 C27 72.8 34 67.2 42 65.5 C48 64.2 54 64.1 59 65 C70 67.2 76 70.5 84 73.4 C94 76.6 104 77.6 112 75.2 C118 73.2 120.8 63 121 54.5 C121.2 46.5 125.5 37.2 134.5 31.6 C141 28.2 148.5 27.6 154.5 30.2 C161.5 33.2 165.8 37.8 165.6 42.5 C165.4 48 161.5 52.8 155.8 56.8 C149.5 61.2 145 65.8 142.5 69.2 C138 75.2 128 78.6 114 80.3 C96 82.1 72 82.3 56 80.1 C44 78.4 32 76.6 26 77.4 C24 77.7 22.6 78 21.3 78.3 Z"/>
+  <path fill="url(#body)" d="M21.3 78.3 C27 72.8 34 67.2 42 65.5 C48 64.2 54 64.1 59 65 C70 67.2 76 70.5 84 73.4 C94 76.6 104 77.6 112 75.2 C118 73.2 120.8 63 121 54.5 C121.2 46.5 125.5 37.2 134.5 31.6 C141 28.2 148.5 27.6 154.5 30.2 C161.5 33.2 165.8 37.8 165.6 42.5 C165.4 48 161.5 52.8 155.8 56.8 C149.5 61.2 145 65.8 142.5 69.2 C138 75.2 128 78.6 114 80.3 C96 82.1 72 82.3 56 80.1 C44 78.4 32 76.6 26 77.4 C24 77.7 22.6 78 21.3 78.3 Z"/>
+  <path fill="#55DFFC" d="M22.6 77.4 C28 72.1 35 67.3 43 65.7 C49.5 64.4 55 64.3 60.5 65.2 C55 67 46.5 68.6 38.5 71.2 C30.5 73.8 25.6 76.1 22.6 77.4 Z"/>
+</svg>
